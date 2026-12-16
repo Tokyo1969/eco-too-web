@@ -273,3 +273,9 @@ footer .footer-logo { height: 56px; width: auto; margin-bottom: var(--space-4); 
   .ebook__in, .ebook--box .ebook__in { grid-template-columns: 1fr; }
   .ebook__cover { max-width: 160px; }
 }
+
+/* Stopka: mała reklama e-booka */
+.footer-ebook { display: flex; gap: var(--space-3); align-items: center; margin-top: var(--space-4); max-width: 320px; text-decoration: none; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+.footer-ebook img { flex: none; width: 60px; height: auto; border-radius: 4px; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
+.footer-ebook:hover span { color: var(--accent); }
+.footer-ebook b { color: var(--accent); font-weight: 600; }

@@ -21,7 +21,3 @@ const href = `${ebook.url}&utm_content=${place}`;
     </div>
   </div>
 </aside>
-<script>
-  document.querySelectorAll<HTMLAnchorElement>('[data-ebook-click]').forEach((a) =>
-    a.addEventListener('click', () => (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'ebook_click', ebook_place: a.dataset.ebookClick })));
-</script>
