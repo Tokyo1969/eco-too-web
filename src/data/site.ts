@@ -217,3 +217,20 @@ export const articles = [
   { slug: 'ogrzewanie-folia-w-starym-domu', title: 'Ogrzewanie folią grzewczą w starym domu – kiedy ma sens?', lead: 'Co sprawdzić przed montażem w starszym budynku. Przykłady z Drogoszowa i Ochodzego.', published: '2026-11-10', updated: '2026-11-10' },
 ] as const;
 export const articleUrl = (slug: string) => `/poradnik/${slug}`;
+
+// E-book LIVELYO (wydawca: LIVELYO, partner merytoryczny: ECO-TOO) – reklama na stronie głównej i w poradniku.
+export const ebook = {
+  title: 'Ogrzewanie foliami grzewczymi bez tajemnic',
+  subtitle: 'Jak działa, ile kosztuje i kiedy się opłaca',
+  series: 'Seria Home · nr 001',
+  price: '29 zł',
+  format: 'PDF A4: e-book 32 strony + planer inwestycji 8 stron',
+  points: [
+    'jak działa folia 140 i 240 W/m² i sterowanie strefami',
+    'podłoża i podłogi pod folię',
+    'koszty: taryfy G11/G12, fotowoltaika, porównanie z pompą ciepła, gazem i pelletem na 15 lat',
+    'bonus: planer do druku z kalkulatorem kosztów i pytaniami do wykonawców',
+  ],
+  url: 'https://livelyo.pl/produkt/ogrzewanie-foliami-grzewczymi/?utm_source=eco-too.opole.pl&utm_medium=referral&utm_campaign=ebook-folie',
+  cover: '/img/ebook-ogrzewanie-foliami-okladka.webp',
+};

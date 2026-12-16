@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
+import EbookPromo from '../components/EbookPromo.astro';
 import { articles, articleUrl } from '../data/site';
 ---
 <Base
@@ -16,5 +17,6 @@ import { articles, articleUrl } from '../data/site';
   <section class="block"><div class="wrap grid g2">
     {articles.map((a) => <a class="card link" href={articleUrl(a.slug)}><h2 class="h-md">{a.title}</h2><p>{a.lead}</p><span class="more">Czytaj →</span></a>)}
   </div></section>
+  <section class="block" style="padding-top:0"><div class="wrap"><EbookPromo variant="box" place="poradnik" /></div></section>
   <CTA />
 </Base>

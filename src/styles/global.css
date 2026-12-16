@@ -256,3 +256,20 @@ footer .footer-logo { height: 56px; width: auto; margin-bottom: var(--space-4); 
 }
 .captcha:empty { display: none; }
 .captcha { margin: var(--space-2) 0; }
+
+/* Reklama e-booka LIVELYO */
+.ebook--band { background: var(--surface-brand-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--space-7) 0; }
+.ebook__in { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-6); align-items: center; }
+.ebook__cover img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); transform: rotate(-2deg); transition: transform .2s; }
+.ebook__cover:hover img { transform: rotate(0) scale(1.02); }
+.ebook__title { font: 600 28px/34px var(--font-display); margin: var(--space-2) 0; color: var(--ink); }
+.ebook__sub { color: var(--ink-muted); margin: 0 0 var(--space-4); }
+.ebook__meta { font-size: 14px; color: var(--ink-muted); margin: var(--space-3) 0; }
+.ebook .checks { margin: 0 0 var(--space-3); }
+.ebook--box { border: 1.5px solid var(--accent); border-radius: var(--radius-md); background: var(--surface-raised); padding: var(--space-5); margin: var(--space-7) 0; }
+.ebook--box .ebook__in { grid-template-columns: 120px 1fr; gap: var(--space-5); }
+.ebook--box .ebook__title { font-size: 22px; line-height: 28px; }
+@media (max-width: 640px) {
+  .ebook__in, .ebook--box .ebook__in { grid-template-columns: 1fr; }
+  .ebook__cover { max-width: 160px; }
+}

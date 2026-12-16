@@ -1,0 +1,27 @@
+---
+// Reklama e-booka LIVELYO. variant="band" – pas pod nagłówkiem strony głównej, variant="box" – ramka w artykułach poradnika.
+import { ebook } from '../data/site';
+const { variant = 'band', place = 'home' } = Astro.props;
+const href = `${ebook.url}&utm_content=${place}`;
+---
+<aside class={`ebook ebook--${variant}`} aria-label="E-book o ogrzewaniu foliami grzewczymi">
+  <div class={variant === 'band' ? 'wrap ebook__in' : 'ebook__in'}>
+    <a class="ebook__cover" href={href} target="_blank" rel="noopener" data-ebook-click={place} tabindex="-1" aria-hidden="true">
+      <img src={ebook.cover} alt="" width="300" height="400" loading="lazy" decoding="async" />
+    </a>
+    <div class="ebook__body">
+      <span class="kicker">Nowość · e-book {ebook.series}</span>
+      <p class="ebook__title">{ebook.title}</p>
+      <p class="ebook__sub">{ebook.subtitle}. Poradnik przygotowany we współpracy z ECO-TOO.</p>
+      {variant === 'band' && <ul class="checks">{ebook.points.map((p) => <li>{p}</li>)}</ul>}
+      <p class="ebook__meta">{ebook.format}</p>
+      <div class="btn-row">
+        <a class="btn" href={href} target="_blank" rel="noopener" data-ebook-click={place}>Kup e-book za {ebook.price} na livelyo.pl</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-ebook-click]').forEach((a) =>
+    a.addEventListener('click', () => (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'ebook_click', ebook_place: a.dataset.ebookClick })));
+</script>

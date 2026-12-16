@@ -2,6 +2,7 @@
 // Wspólny szablon artykułu poradnika: nagłówek, data, autor, treść (slot), FAQ, powiązane artykuły, CTA, schema Article + FAQPage.
 import Base from '../layouts/Base.astro';
 import CTA from './CTA.astro';
+import EbookPromo from './EbookPromo.astro';
 import { site, articles, articleUrl } from '../data/site';
 
 const { slug, description, faq = [], image = '/img/drogoszow-1-1600.webp', cta = {} } = Astro.props;
@@ -47,6 +48,7 @@ const schema = [
     <article class="article">
       <p class="meta">Autor: ekipa {site.name} (montaż folii grzewczych w Opolu i województwie opolskim od 7 lat) · Aktualizacja: <time datetime={a.updated}>{fmt(a.updated)}</time></p>
       <slot />
+      <EbookPromo variant="box" place={`poradnik-${slug}`} />
       {faq.length > 0 && (
         <>
           <h2>Najczęstsze pytania</h2>
